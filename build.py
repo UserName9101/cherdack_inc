@@ -3,13 +3,16 @@
 import json, io, os
 
 world = open('data/world.json', encoding='utf-8').read()
-css   = open('src/style.css', encoding='utf-8').read()
-data  = open('src/data.js', encoding='utf-8').read()
-eng   = open('src/engine.js', encoding='utf-8').read()
-ui    = open('src/ui.js', encoding='utf-8').read()
+css   = open('scr/style.css', encoding='utf-8').read()
+data  = open('scr/data.js', encoding='utf-8').read()
+eng   = open('scr/engine.js', encoding='utf-8').read()
+ui    = open('scr/ui.js', encoding='utf-8').read()
 
 # убрать node-экспорт из браузерной сборки
 eng = eng.replace("if(typeof module!=='undefined' && module.exports) module.exports={E:E,PERKS:PERKS,GENMODS:GENMODS,DIFFS:DIFFS,setWorld:function(w){WORLD=w;}};", "")
+
+# убрать повторное объявление var WORLD из engine.js — иначе оно затирает вшитые данные мира
+eng = eng.replace("var WORLD = null; /* подставляется сборкой */", "/* WORLD подставлен сборкой выше */")
 
 HTML = r"""<!DOCTYPE html>
 <html lang="ru">
